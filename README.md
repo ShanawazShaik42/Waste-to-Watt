@@ -29,6 +29,24 @@ flask --app app run --debug
 
 The API is at `http://127.0.0.1:5000/api/v1`. OpenAPI documentation is available at `/api/v1/openapi.json`; `/health` reports service readiness. The app creates tables on startup for the hackathon MVP. For an existing deployed database, back it up before changing schema; production migrations are a follow-up before the schema evolves.
 
+## Run the frontend locally
+
+The frontend is a dependency-free static app in `frontend/`. Start the API in one PowerShell window as above, then allow the local frontend origin in `.env`:
+
+```dotenv
+CORS_ORIGINS=http://127.0.0.1:5173
+```
+
+Restart Flask after changing `.env`. In a second PowerShell window, from the repository root run:
+
+```powershell
+py -m http.server 5173 --directory frontend
+```
+
+Open `http://127.0.0.1:5173`. The page loads public impact totals, lets people submit a geotagged photo report and look up its status, and provides the partner PIN login and report workflow. Browser location access requires localhost or HTTPS. Partner login and updates use the API session cookie and CSRF token; use the configured `PARTNER_PIN` from `.env`.
+
+The frontend uses `http://127.0.0.1:5000/api/v1` by default. To point it at another API, set `localStorage.setItem('w2w-api-base', 'https://your-api.example/api/v1')` in that browser's developer console and reload. The API must allow the exact frontend origin in `CORS_ORIGINS` and support credentialed requests.
+
 ## Frontend contract
 
 All JSON responses use `{"data": ...}` or `{"error": {"code": ..., "message": ...}}`. Report submission uses `multipart/form-data` fields `photo`, `lat`, `lng`, and optional `note`. Partner login uses JSON `{ "pin": "..." }`; it returns a CSRF token. Send that token as `X-CSRF-Token` on partner state-changing requests and keep the session cookie. Configure `CORS_ORIGINS` with the exact frontend origin(s) if frontend and API are hosted separately.

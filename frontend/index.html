@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2e9">
+  <title>WasteToWatt — turn reports into recovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="WasteToWatt home"><span class="brand-mark">w<span>↗</span></span><span>Waste<span class="brand-light">ToWatt</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#impact">Our impact</a><a href="#report">Report waste</a><a href="#partner">Partner desk</a>
+    </nav>
+    <a class="nav-cta" href="#report">Make a report <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> A cleaner loop starts here</div>
+        <h1>Waste has a<br><em>next life.</em></h1>
+        <p class="hero-intro">Spot it. Report it. We’ll route it to the right recovery partner and keep the good moving.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#report">Report a find <span>↗</span></a><a class="text-link" href="#impact">See community impact <span>↓</span></a></div>
+        <div class="hero-foot"><span class="avatar-stack"><i>✳</i><i>↗</i><i>◒</i></span><span>Small actions, <strong>real-world change.</strong></span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of materials being recovered">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div><div class="art-stem stem-left"></div><div class="art-stem stem-right"></div>
+        <div class="art-card card-paper"><span>RECOVER</span><b>↗</b></div>
+        <div class="art-card card-energy"><span>ENERGY<br>RETURNED</span><b>✳</b></div>
+        <div class="art-card card-cycle"><b>↻</b></div>
+        <div class="art-center"><span>W</span></div>
+        <div class="art-caption"><span class="caption-dot"></span> Material in motion <b>01 / 06</b></div>
+        <span class="art-label label-top">SORT WITH<br>CARE</span><span class="art-label label-bottom">GOOD THINGS<br>COME AROUND</span>
+      </div>
+    </section>
+
+    <section id="impact" class="impact-section">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="eyebrow">THE COLLECTIVE EFFORT</div><h2>Progress you can <em>feel.</em></h2></div><p>Every report gives useful material a better destination. Here’s what our community has set in motion.</p></div>
+        <div class="stats-grid" id="stats-grid">
+          <article class="stat-card stat-main"><span class="stat-icon">↗</span><span class="stat-label">TOTAL REPORTS</span><strong data-stat="reports">—</strong><span class="stat-note">community contributions</span><div class="stat-decoration">✳</div></article>
+          <article class="stat-card"><span class="stat-icon icon-lime">♻</span><span class="stat-label">COLLECTED</span><strong><span data-stat="collected_kg">—</span><small>kg</small></strong><span class="stat-note">material recovered</span></article>
+          <article class="stat-card"><span class="stat-icon icon-peach">◒</span><span class="stat-label">PROCESSED</span><strong><span data-stat="processed_kg">—</span><small>kg</small></strong><span class="stat-note">given a new purpose</span></article>
+          <article class="stat-card"><span class="stat-icon icon-blue">ϟ</span><span class="stat-label">ENERGY RETURNED</span><strong><span data-stat="energy_kwh">—</span><small>kWh</small></strong><span class="stat-note">from recovered waste</span></article>
+        </div>
+        <div class="impact-lower"><div class="impact-message"><span class="tiny-star">✳</span><span>Better sorting today.<br><strong>Less waste tomorrow.</strong></span></div><div class="category-panel"><div class="category-head"><span>MATERIAL RECOVERED</span><span>BY CATEGORY · KG</span></div><div id="category-list" class="category-list"><div class="loading-line">Loading community totals…</div></div></div></div>
+      </div>
+    </section>
+
+    <section id="report" class="report-section wrap">
+      <div class="report-intro"><div class="eyebrow"><span class="eyebrow-number">01</span> MAKE A DIFFERENCE</div><h2>Found something?<br><em>Let’s move it on.</em></h2><p>Share a photo and location. We’ll identify the material and send it to the right local recovery partner.</p><div class="step-list"><div><span>01</span><b>Show us what you found</b></div><div><span>02</span><b>We find the right route</b></div><div><span>03</span><b>A partner takes it from here</b></div></div></div>
+      <form id="report-form" class="report-card">
+        <div class="form-top"><div><span class="form-kicker">NEW COMMUNITY REPORT</span><h3>Log a waste find</h3></div><span class="form-badge">FREE · 2 MIN</span></div>
+        <label class="upload-box" for="photo"><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required><span class="upload-icon">↥</span><strong id="upload-title">Drop a photo here</strong><span id="upload-hint">or click to browse · JPG, PNG, WEBP · max 3 MB</span><span class="upload-preview" id="upload-preview"></span></label>
+        <div class="location-row"><div class="field-label">WHERE DID YOU FIND IT?</div><button class="location-button" id="locate-button" type="button"><span>⊙</span> Use my location</button></div>
+        <div class="coordinate-grid"><label><span>LATITUDE</span><input name="lat" id="lat" inputmode="decimal" placeholder="e.g. 12.9716" required></label><label><span>LONGITUDE</span><input name="lng" id="lng" inputmode="decimal" placeholder="e.g. 77.5946" required></label></div>
+        <label class="note-field"><span class="field-label">ANYTHING ELSE? <small>OPTIONAL</small></span><textarea name="note" maxlength="200" rows="2" placeholder="A landmark or a little context can help our partner."></textarea></label>
+        <button class="button button-green submit-button" type="submit"><span>Send report</span><span>↗</span></button>
+        <p class="form-privacy">Your photo and note are shared with recovery partners to complete the collection.</p>
+        <div class="form-result" id="report-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="trace-section"><div class="wrap trace-inner"><div class="trace-mark">⌕</div><div><div class="eyebrow">FOLLOW THE JOURNEY</div><h2>Already reported it?</h2><p>Enter your report number to see where it is in the recovery loop.</p></div><form id="lookup-form" class="lookup-form"><label for="report-id">REPORT NUMBER</label><div><span>#</span><input id="report-id" type="number" min="1" placeholder="e.g. 104" required><button type="submit" aria-label="Look up report">↗</button></div><output id="lookup-result" aria-live="polite"></output></form></div></section>
+
+    <section id="partner" class="partner-section wrap"><div class="partner-heading"><div><div class="eyebrow"><span class="eyebrow-number">02</span> PARTNER WORKSPACE</div><h2>Good work, <em>in motion.</em></h2></div><p>Manage incoming reports and record verified collection, processing and energy outcomes.</p></div>
+      <div class="partner-shell">
+        <div class="partner-top"><div class="partner-brand"><span class="partner-symbol">W↗</span><div><strong>Recovery desk</strong><small>PARTNER WORKSPACE</small></div></div><div class="partner-online"><i></i> LIVE QUEUE</div><button id="logout-button" class="logout-button" hidden>Log out ↗</button></div>
+        <div id="partner-login" class="partner-login"><div class="login-copy"><span class="login-number">01 / ACCESS</span><h3>Welcome back,<br><em>recovery partner.</em></h3><p>Sign in with your partner PIN to view the collection queue and update each report as it moves.</p><div class="login-lock">♧ <span>Private partner access<br><small>Session protected</small></span></div></div><form id="login-form" class="login-form"><label for="partner-pin">PARTNER PIN</label><div class="pin-field"><span>•••</span><input id="partner-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your PIN" required></div><button class="button button-dark" type="submit">Open recovery desk <span>↗</span></button><p id="login-result" class="login-result" role="status"></p></form></div>
+        <div id="partner-queue" class="partner-queue" hidden><div class="queue-toolbar"><div><span class="form-kicker">INCOMING MATERIAL</span><h3>Collection queue <span id="queue-count">0</span></h3></div><div class="queue-controls"><select id="queue-status" aria-label="Filter queue by status"><option value="">All statuses</option><option value="reported">Reported</option><option value="accepted">Accepted</option><option value="collected">Collected</option><option value="processed">Processed</option></select><button id="refresh-queue" type="button">↻ Refresh</button></div></div><div id="queue-list" class="queue-list"></div></div>
+      </div>
+      <div class="partner-footnote"><span>↗</span> Every update is a verified step toward a more circular community.</div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">w<span>↗</span></span><span>Waste<span class="brand-light">ToWatt</span></span></a><span>Give waste a way forward.</span><a href="#home">BACK TO TOP ↑</a><span class="footer-year">COMMUNITY × CIRCULARITY</span></div></footer>
+</body>
+</html>
