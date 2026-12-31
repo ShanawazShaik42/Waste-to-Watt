@@ -31,7 +31,9 @@ The API is at `http://127.0.0.1:5000/api/v1`. OpenAPI documentation is available
 
 ## Run the frontend locally
 
-The frontend is a dependency-free static app in `frontend/`. Start the API in one PowerShell window as above, then allow the local frontend origin in `.env`:
+The dependency-free frontend in `frontend/` is served by Flask at `/`. Start the API as above and open `http://127.0.0.1:5000`. Since the frontend and API share an origin, this path does not need CORS configuration.
+
+To serve the frontend separately for static development, allow its exact origin in `.env`:
 
 ```dotenv
 CORS_ORIGINS=http://127.0.0.1:5173
@@ -45,7 +47,15 @@ py -m http.server 5173 --directory frontend
 
 Open `http://127.0.0.1:5173`. The page loads public impact totals, lets people submit a geotagged photo report and look up its status, and provides the partner PIN login and report workflow. Browser location access requires localhost or HTTPS. Partner login and updates use the API session cookie and CSRF token; use the configured `PARTNER_PIN` from `.env`.
 
-The frontend uses `http://127.0.0.1:5000/api/v1` by default. To point it at another API, set `localStorage.setItem('w2w-api-base', 'https://your-api.example/api/v1')` in that browser's developer console and reload. The API must allow the exact frontend origin in `CORS_ORIGINS` and support credentialed requests.
+When Flask serves the page, the frontend uses the same-origin `/api/v1`. With the separate local static server on port `5173`, it uses port `5000` for the API. To point it at another API, set `localStorage.setItem('w2w-api-base', 'https://your-api.example/api/v1')` in that browser's developer console and reload. The API must allow the exact frontend origin in `CORS_ORIGINS` and support credentialed requests.
+
+## Share a pull request preview
+
+Flask serves both the frontend and API from the same origin, so the existing Render web service can host the app without a separate static-site service. Connect the GitHub repository to a Render web service using the settings in [Deploy to Render](#deploy-to-render), and set `SECRET_KEY`, `PARTNER_PIN`, and `COOKIE_SECURE=true` in the service environment. CORS is not needed for the same-origin frontend.
+
+In the Render service dashboard, open **Previews** and enable automatic pull request previews. Render creates a temporary HTTPS URL for a pull request and refreshes it after pushes to that pull request's branch. For this PR, the preview will follow `akash/frontend-mvp`; share the preview URL Render posts to the PR. Render removes the preview when the pull request is closed or merged.
+
+Preview services initially copy the base service's environment. Before sharing a preview, give it its own `SECRET_KEY`, `PARTNER_PIN`, and non-production `DATABASE_URL` so preview submissions and partner updates do not use the main service's data. Preview instances are billed at the same rate as the base service. See [Render service previews](https://render.com/docs/service-previews) for preview behavior and billing.
 
 ## Frontend contract
 
