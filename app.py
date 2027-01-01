@@ -85,7 +85,7 @@ class Report(db.Model):
 
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
-    app = Flask(__name__, instance_relative_config=True)
+    app = Flask(__name__, instance_relative_config=True, static_folder="frontend", static_url_path="")
     database_url = os.getenv("DATABASE_URL", "sqlite:///waste.db")
     if database_url.startswith("postgres://"):
         database_url = "postgresql://" + database_url.removeprefix("postgres://")
@@ -113,6 +113,10 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     db.init_app(app)
     register_routes(app)
+
+    @app.get("/")
+    def frontend_index() -> Response:
+        return app.send_static_file("index.html")
 
     @app.after_request
     def cors_headers(response: Response) -> Response:

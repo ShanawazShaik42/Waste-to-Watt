@@ -1,5 +1,7 @@
 (() => {
-  const API = (localStorage.getItem('w2w-api-base') || 'http://127.0.0.1:5000/api/v1').replace(/\/$/, '');
+  const localApi = `${window.location.protocol}//${window.location.hostname}:5000/api/v1`;
+  const defaultApi = window.location.port === '5173' ? localApi : `${window.location.origin}/api/v1`;
+  const API = (window.W2W_API_BASE || localStorage.getItem('w2w-api-base') || defaultApi).replace(/\/$/, '');
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const categoryNames = { wet: 'Wet / organic', dry_combustible: 'Dry combustible', recyclable: 'Recyclable', ewaste: 'E-waste', mixed: 'Mixed material', hazardous: 'Hazardous' };
